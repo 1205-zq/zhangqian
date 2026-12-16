@@ -3891,3 +3891,158 @@ body.zq_camera-lock {
 .zq_me-user--on .zq_me-arrow {
     display: inline-flex;
 }
+
+/* ---------- 设置面板（页面5内嵌，不新建页面） ---------- */
+body.zq_settings-lock {
+    overflow: hidden;
+}
+
+.zq_settings {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    z-index: 110;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 430px;
+    background: var(--zq_bg);
+    transform: translateX(-50%) translateX(100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform .3s ease, opacity .3s ease;
+}
+
+.zq_settings.zq_settings--on {
+    transform: translateX(-50%);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.zq_settings-head {
+    position: relative;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    background: #fff;
+    border-bottom: 1px solid var(--zq_line);
+}
+
+.zq_settings-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--zq_ink);
+}
+
+.zq_settings-back {
+    position: absolute;
+    left: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    background: none;
+    border: none;
+    color: var(--zq_ink);
+    cursor: pointer;
+}
+
+.zq_settings-back [data-zq-icon] {
+    font-size: 22px;
+}
+
+.zq_settings-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 8px 0 28px;
+}
+
+.zq_settings-group {
+    margin: 10px 12px;
+    padding: 0 14px;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(20, 30, 60, .04);
+}
+
+.zq_settings-row {
+    display: flex;
+    align-items: center;
+    padding: 15px 0;
+    color: var(--zq_ink);
+    text-decoration: none;
+}
+
+.zq_settings-row + .zq_settings-row {
+    border-top: 1px solid #F6F6F8;
+}
+
+.zq_settings-label {
+    font-size: 15px;
+}
+
+.zq_settings-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.zq_settings-note {
+    color: #B6B9BE;
+    font-size: 12px;
+}
+
+.zq_settings-right [data-zq-icon] {
+    font-size: 15px;
+    color: #C3C6CB;
+}
+
+.zq_settings-logout {
+    display: block;
+    width: calc(100% - 24px);
+    margin: 16px 12px 0;
+    padding: 15px 0;
+    border: none;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(20, 30, 60, .04);
+    color: var(--zq_red);
+    font-size: 15px;
+    font-family: var(--zq_hand);
+    text-align: center;
+    cursor: pointer;
+}
+
+.zq_settings-logout:active {
+    background: #FFF1F1;
+}
+
+.zq_settings-toast {
+    position: fixed;
+    left: 50%;
+    top: 40%;
+    z-index: 130;
+    max-width: 70%;
+    padding: 10px 18px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, .72);
+    color: #fff;
+    font-size: 13px;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%);
+    transition: opacity .2s ease;
+}
+
+.zq_settings-toast--on {
+    opacity: 1;
+}

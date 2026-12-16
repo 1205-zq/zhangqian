@@ -1,6 +1,6 @@
 /*
 姓名：张乾  学号：24002120504
-时间：2026-12-05 | 大模型：DeepSeek-V4.1-Flash
+时间：2026-12-16 | 大模型：DeepSeek-V4.1-Flash
 说明：作业帮大学版五页共用脚本，负责本地 SVG 图标渲染、底部导航生成与“换一换”交互
 */
 
@@ -1017,5 +1017,77 @@
                 console.warn('[zq_me] token 失效，已清空登录态');
             }
         }).catch(function (e) { console.warn('[zq_me] 后端资料刷新失败（离线容错）', e.message); });
+    }
+})();
+
+/* ---------- 页面 5：设置面板（内嵌，不新建页面） ---------- */
+(function () {
+    'use strict';
+    var zq_panel = document.getElementById('zq_settings');
+    if (!zq_panel) return;
+
+    var zq_entry = document.getElementById('zq_settingsEntry');
+    var zq_back = document.getElementById('zq_settingsBack');
+    var zq_logout = document.getElementById('zq_settingsLogout');
+
+    function zq_open() {
+        zq_panel.classList.add('zq_settings--on');
+        zq_panel.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('zq_settings-lock');
+    }
+    function zq_close() {
+        zq_panel.classList.remove('zq_settings--on');
+        zq_panel.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('zq_settings-lock');
+    }
+
+    if (zq_entry) {
+        zq_entry.addEventListener('click', function (e) {
+            e.preventDefault();
+            zq_open();
+        });
+    }
+    if (zq_back) zq_back.addEventListener('click', zq_close);
+
+    // 其他设置项暂为占位，点击给提示
+    zq_panel.addEventListener('click', function (e) {
+        if (e.target.closest('.zq_settings-row')) {
+            zq_toast('功能开发中');
+        }
+    });
+
+    // 退出该账号：清空本地登录态，跳回登录页
+    if (zq_logout) {
+        zq_logout.addEventListener('click', function () {
+            try {
+                localStorage.removeItem('zq_user_token');
+                localStorage.removeItem('zq_user_info');
+                localStorage.removeItem('zq_login_user');
+            } catch (err) {}
+            console.log('[zq_settings] 已退出登录，返回登录页');
+            zq_toast('已退出登录');
+            setTimeout(function () {
+                window.location.href = '24002120504张乾6.html';
+            }, 450);
+        });
+    }
+
+    // 轻量 toast（本面板自用，避免依赖其他页作用域）
+    var zq_toastTimer = null;
+    function zq_toast(zq_msg) {
+        var zq_el = document.getElementById('zq_settingsToast');
+        if (!zq_el) {
+            zq_el = document.createElement('div');
+            zq_el.id = 'zq_settingsToast';
+            zq_el.className = 'zq_settings-toast';
+            zq_el.setAttribute('role', 'status');
+            document.body.appendChild(zq_el);
+        }
+        zq_el.textContent = zq_msg;
+        zq_el.classList.add('zq_settings-toast--on');
+        if (zq_toastTimer) clearTimeout(zq_toastTimer);
+        zq_toastTimer = setTimeout(function () {
+            zq_el.classList.remove('zq_settings-toast--on');
+        }, 1600);
     }
 })();
