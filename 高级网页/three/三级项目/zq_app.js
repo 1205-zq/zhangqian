@@ -751,10 +751,8 @@
 
     var zq_phone = document.getElementById('zq_phone');
     var zq_pwd = document.getElementById('zq_pwd');
-    var zq_nick = document.getElementById('zq_nick');
     var zq_phoneField = document.getElementById('zq_phoneField');
     var zq_pwdField = document.getElementById('zq_pwdField');
-    var zq_nickField = document.getElementById('zq_nickField');
     var zq_eye = document.getElementById('zq_eye');
     var zq_eyeOpen = document.getElementById('zq_eyeOpen');
     var zq_eyeClosed = document.getElementById('zq_eyeClosed');
@@ -793,8 +791,6 @@
         zq_submitBtn.textContent = zq_isReg ? '注册并登录' : '登录';
         zq_pwd.placeholder = zq_isReg ? '请设置密码（至少 6 位）' : '请输入密码';
         zq_pwd.setAttribute('autocomplete', zq_isReg ? 'new-password' : 'current-password');
-        zq_nickField.classList.toggle('zq_login-field--hide', !zq_isReg);
-        if (zq_isReg) zq_nickField.classList.remove('zq_login-field--hide');
         zq_loginTabs.querySelectorAll('.zq_login-tab').forEach(function (zq_btn) {
             zq_btn.classList.toggle('zq_login-tab--on', zq_btn.getAttribute('data-zq-mode') === zq_mode);
         });
@@ -826,7 +822,6 @@
     }
     zq_bindFocus(zq_phoneField, zq_phone);
     zq_bindFocus(zq_pwdField, zq_pwd);
-    zq_bindFocus(zq_nickField, zq_nick);
 
     /* 手机号只允许数字 */
     zq_phone.addEventListener('input', function () {
@@ -882,7 +877,6 @@
 
         var zq_phoneVal = zq_phone.value.trim();
         var zq_pwdVal = zq_pwd.value;
-        var zq_nickVal = zq_nick ? zq_nick.value.trim() : '';
 
         if (!/^1\d{10}$/.test(zq_phoneVal)) {
             zq_toast('请输入正确的 11 位手机号码');
@@ -901,7 +895,6 @@
 
         var zq_url = zq_mode === 'register' ? '/api/user/register' : '/api/user/login';
         var zq_payload = { zqPhone: zq_phoneVal, zqPassword: zq_pwdVal };
-        if (zq_mode === 'register' && zq_nickVal) zq_payload.zqNickname = zq_nickVal;
 
         zq_submitting = true;
         zq_submitBtn.disabled = true;
