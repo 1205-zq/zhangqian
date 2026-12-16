@@ -1,137 +1,185 @@
 <!DOCTYPE html>
+<!--
+姓名：张乾  学号：24002120504
+时间：2026-12-05 | 大模型：DeepSeek-V4.1-Flash
+-->
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>推荐页面</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
-    <link rel="stylesheet" href="../iconfont.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#388BFF',
-                        redBadge: '#FF4D4F',
-                    }
-                }
-            }
-        }
-    </script>
-    <style type="text/tailwindcss">
-        @layer utilities {
-            .no-scrollbar::-webkit-scrollbar { display: none; }
-            .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        }
-        body {
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
-            background: #f7f8fa;
-        }
-    </style>
+    <title>作业帮大学版 - 推荐</title>
+    <link rel="stylesheet" href="zq_app.css">
 </head>
-<body class="max-w-md mx-auto min-h-screen pb-20">
-    <!-- 顶部标题 + 图标区（可点击跳转） -->
-    <div class="px-4 pt-4 pb-3 flex justify-between items-center bg-white">
-        <span class="text-lg font-medium">推荐</span>
-        <div class="flex gap-5 items-center text-xl text-gray-800">
-            <a href="24002120504张乾2.html" class="block" title="资料检索"><i class="iconfont icon-biaodan"></i></a>
-            <a href="24002120504张乾3.html" class="relative block" title="消息">
-                <i class="iconfont icon-xiaoxi"></i>
-                <span class="absolute -top-2 -right-2 bg-redBadge text-white text-xs px-1.5 rounded-full">32</span>
-            </a>
-            <a href="24002120504张乾5.html" class="block" title="历史记录"><i class="iconfont icon-shijian"></i></a>
+<body>
+<div class="zq_app zq_app--rec">
+    <!-- 顶部品牌 -->
+    <header class="zq_rec-head">
+        <span class="zq_rec-logo" data-zq-icon="search"></span>
+        <span class="zq_rec-brand zq_hand">大学搜题酱</span>
+        <div class="zq_rec-head-actions">
+            <span data-zq-icon="share"></span>
         </div>
-    </div>
+    </header>
 
-    <!-- 分类标签 -->
-    <div class="px-4 py-3 bg-white overflow-x-auto no-scrollbar">
-        <div class="flex gap-6">
-            <span class="text-base font-medium text-primary border-b-2 border-primary pb-1">全部</span>
-            <span class="text-base text-gray-500">学习干货</span>
-            <span class="text-base text-gray-500">考研</span>
-            <span class="text-base text-gray-500">四六级</span>
-            <span class="text-base text-gray-500">就业</span>
+    <!-- 主标语 -->
+    <section class="zq_rec-hero">
+        <h1>一站式解决<span>大学作业难题</span></h1>
+        <div class="zq_rec-art" aria-hidden="true">
+            <i class="zq_rec-art-laptop"></i>
+            <i class="zq_rec-art-head"></i>
+            <i class="zq_rec-art-body"></i>
+            <i class="zq_rec-art-screen"></i>
+            <i class="zq_rec-art-dot zq_rec-art-dot--1"></i>
+            <i class="zq_rec-art-dot zq_rec-art-dot--2"></i>
+            <i class="zq_rec-art-dot zq_rec-art-dot--3"></i>
         </div>
-    </div>
+    </section>
 
-    <!-- 推荐列表 -->
-    <div class="px-4 mt-3 space-y-3">
-        <a href="24002120504张乾2.html" class="bg-white rounded-2xl p-4 block">
-            <h3 class="text-base font-medium text-gray-900">线性代数期末必考十大题型汇总</h3>
-            <div class="flex gap-2 mt-3">
-                <span class="bg-blue-50 text-primary text-xs px-2 py-1 rounded">高等数学</span>
-                <span class="bg-gray-100 text-gray-500 text-xs px-2 py-1 rounded">期末</span>
+    <!-- 免费搜索答疑 -->
+    <section class="zq_rec-card">
+        <span class="zq_rec-tag zq_hand">免费搜索答疑</span>
+        <p class="zq_rec-sub">极速看答案，结果更精准</p>
+        <div class="zq_rec-phones">
+            <div class="zq_rec-phone">
+                <i class="zq_rec-phone-top"></i>
+                <i class="zq_rec-phone-search"></i>
+                <i class="zq_rec-phone-hero"></i>
+                <div class="zq_rec-phone-row">
+                    <span class="zq_rec-phone-block zq_rec-phone-block--tips"></span>
+                    <span class="zq_rec-phone-block zq_rec-phone-block--doc"></span>
+                </div>
+                <i class="zq_rec-phone-line"></i>
+                <i class="zq_rec-phone-line"></i>
+                <i class="zq_rec-phone-line zq_rec-phone-line--sheet"></i>
+                <i class="zq_rec-phone-line"></i>
+                <div class="zq_rec-phone-list">
+                    <span><i class="zq_rec-phone-thumb"></i><i class="zq_rec-phone-text"></i></span>
+                    <span><i class="zq_rec-phone-thumb"></i><i class="zq_rec-phone-text"></i></span>
+                    <span><i class="zq_rec-phone-thumb"></i><i class="zq_rec-phone-text"></i></span>
+                </div>
+                <div class="zq_rec-phone-nav"><i></i><i></i><i></i><i></i></div>
+                <div class="zq_rec-float">
+                    <b>搜索答疑</b>
+                    <small>一拍即得答案</small>
+                    <span class="zq_rec-float-ico" data-zq-icon="search"></span>
+                </div>
             </div>
-            <div class="flex gap-4 mt-3 text-xs text-gray-500">
-                <span><i class="fa fa-eye mr-1"></i>3.2w</span>
-                <span><i class="fa fa-comment-o mr-1"></i>186</span>
-                <span><i class="fa fa-clock-o mr-1"></i>2小时前</span>
+            <div class="zq_rec-phone">
+                <i class="zq_rec-phone-top"></i>
+                <p class="zq_rec-answer-title">题目解析</p>
+                <i class="zq_rec-answer-line zq_rec-answer-line--long"></i>
+                <i class="zq_rec-answer-line"></i>
+                <i class="zq_rec-answer-line"></i>
+                <i class="zq_rec-answer-line zq_rec-answer-line--long"></i>
+                <div class="zq_rec-answer-formula">
+                    <i></i><i></i><i></i>
+                </div>
+                <i class="zq_rec-answer-line zq_rec-answer-line--long"></i>
+                <i class="zq_rec-answer-line"></i>
+                <i class="zq_rec-answer-line"></i>
+                <i class="zq_rec-answer-line zq_rec-answer-line--long"></i>
             </div>
-        </a>
-        <a href="24002120504张乾3.html" class="bg-white rounded-2xl p-4 block">
-            <h3 class="text-base font-medium text-gray-900">四级考前两周冲刺计划，帮你稳过425</h3>
-            <div class="flex gap-2 mt-3">
-                <span class="bg-blue-50 text-primary text-xs px-2 py-1 rounded">英语四级</span>
-                <span class="bg-gray-100 text-gray-500 text-xs px-2 py-1 rounded">VIP专享</span>
-            </div>
-            <div class="flex gap-4 mt-3 text-xs text-gray-500">
-                <span><i class="fa fa-eye mr-1"></i>1.8w</span>
-                <span><i class="fa fa-comment-o mr-1"></i>94</span>
-                <span><i class="fa fa-clock-o mr-1"></i>昨天</span>
-            </div>
-        </a>
-        <a href="24002120504张乾5.html" class="bg-white rounded-2xl p-4 block">
-            <h3 class="text-base font-medium text-gray-900">大学期间最值得考的六个证书</h3>
-            <div class="flex gap-2 mt-3">
-                <span class="bg-blue-50 text-primary text-xs px-2 py-1 rounded">通识拓展</span>
-                <span class="bg-gray-100 text-gray-500 text-xs px-2 py-1 rounded">收藏必备</span>
-            </div>
-            <div class="flex gap-4 mt-3 text-xs text-gray-500">
-                <span><i class="fa fa-eye mr-1"></i>9682</span>
-                <span><i class="fa fa-comment-o mr-1"></i>52</span>
-                <span><i class="fa fa-clock-o mr-1"></i>3天前</span>
-            </div>
-        </a>
-        <a href="24002120504张乾1.html" class="bg-white rounded-2xl p-4 block">
-            <h3 class="text-base font-medium text-gray-900">AI写作怎么用在论文里？三步搞定开题报告</h3>
-            <div class="flex gap-2 mt-3">
-                <span class="bg-blue-50 text-primary text-xs px-2 py-1 rounded">AI工具</span>
-                <span class="bg-gray-100 text-gray-500 text-xs px-2 py-1 rounded">论文</span>
-            </div>
-            <div class="flex gap-4 mt-3 text-xs text-gray-500">
-                <span><i class="fa fa-eye mr-1"></i>2.4w</span>
-                <span><i class="fa fa-comment-o mr-1"></i>231</span>
-                <span><i class="fa fa-clock-o mr-1"></i>5小时前</span>
-            </div>
-        </a>
-    </div>
+        </div>
+    </section>
 
-    <!-- 底部Tab导航 -->
-    <div class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white shadow-md">
-        <div class="grid grid-cols-5 py-3">
-            <a href="24002120504张乾1.html" class="text-center text-gray-500 block">
-                <i class="iconfont icon-a-235_zhuye text-xl block"></i>
-                <div class="text-xs mt-1">首页</div>
+    <!-- 整本教材/网课答案 -->
+    <section class="zq_rec-card">
+        <span class="zq_rec-tag zq_hand">整本教材/网课答案</span>
+        <p class="zq_rec-sub">一键收藏，随查随看</p>
+        <div class="zq_rec-books" data-zq-rec-books>
+            <a class="zq_rec-book" href="24002120504张乾2.html">
+                <span class="zq_rec-book-cover zq_rec-book-cover--1">NEW HORIZON<br>综合训练 1</span>
+                <p class="zq_rec-book-name">新视野大学英语综合训练1（第三版）</p>
             </a>
-            <a href="24002120504张乾2.html" class="text-center text-gray-500 block">
-                <i class="iconfont icon-biaoqian text-xl block"></i>
-                <div class="text-xs mt-1">资料库</div>
+            <a class="zq_rec-book" href="24002120504张乾2.html">
+                <span class="zq_rec-book-cover zq_rec-book-cover--2">NEW HORIZON<br>视听说教程 3</span>
+                <p class="zq_rec-book-name">新视野大学英语视听说教程3</p>
             </a>
-            <a href="24002120504张乾3.html" class="text-center text-gray-500 block">
-                <i class="iconfont icon-a-235_huiyuan text-xl block"></i>
-                <div class="text-xs mt-1">VIP</div>
+            <a class="zq_rec-book" href="24002120504张乾2.html">
+                <span class="zq_rec-book-cover zq_rec-book-cover--3">线性代数<br>学习指导</span>
+                <p class="zq_rec-book-name">线性代数学习指导</p>
             </a>
-            <a href="24002120504张乾4.html" class="text-center text-primary block">
-                <i class="iconfont icon-gougou text-xl block"></i>
-                <div class="text-xs mt-1">推荐</div>
+            <a class="zq_rec-book" href="24002120504张乾2.html">
+                <span class="zq_rec-book-cover zq_rec-book-cover--4">高等数学<br>习题全解指南</span>
+                <p class="zq_rec-book-name">高等数学习题全解指南（上册）</p>
             </a>
-            <a href="24002120504张乾5.html" class="text-center text-gray-500 relative block">
-                <span class="absolute top-0 right-4 w-2 h-2 bg-redBadge rounded-full"></span>
-                <i class="iconfont icon-user text-xl block"></i>
-                <div class="text-xs mt-1">我</div>
+            <a class="zq_rec-book" href="24002120504张乾2.html">
+                <span class="zq_rec-book-cover zq_rec-book-cover--5">物理化学<br>第五版</span>
+                <p class="zq_rec-book-name">物理化学</p>
+            </a>
+            <a class="zq_rec-book" href="24002120504张乾2.html">
+                <span class="zq_rec-book-cover zq_rec-book-cover--6">大学物理学<br>第三版 上册</span>
+                <p class="zq_rec-book-name">大学物理</p>
+            </a>
+            <a class="zq_rec-book" href="24002120504张乾2.html">
+                <span class="zq_rec-book-cover zq_rec-book-cover--7">网络文学<br>与文化</span>
+                <p class="zq_rec-book-name">网络文学与文化</p>
+            </a>
+            <a class="zq_rec-book" href="24002120504张乾2.html">
+                <span class="zq_rec-book-cover zq_rec-book-cover--8">电路<br>基础</span>
+                <p class="zq_rec-book-name">电路</p>
             </a>
         </div>
-    </div>
+        <a class="zq_rec-more zq_hand" href="24002120504张乾2.html">更多教材答案<span data-zq-icon="chevronR"></span></a>
+    </section>
+
+    <!-- 大学生专属资料库 -->
+    <section class="zq_rec-card">
+        <span class="zq_rec-tag zq_hand">大学生专属资料库</span>
+        <p class="zq_rec-sub">考前冲刺必备</p>
+
+        <div class="zq_rec-group">
+            <span class="zq_rec-group-tab zq_hand">四六级·考研考前必备</span>
+            <div class="zq_rec-group-body" data-zq-rec-docs="cet">
+                <a class="zq_rec-doc" href="24002120504张乾2.html">
+                    <span class="zq_rec-doc-ico" data-zq-icon="doc"></span>
+                    高等数学基本知识点大全—大一复习
+                </a>
+                <a class="zq_rec-doc" href="24002120504张乾2.html">
+                    <span class="zq_rec-doc-ico" data-zq-icon="doc"></span>
+                    四六级写作万能模板
+                </a>
+            </div>
+        </div>
+
+        <div class="zq_rec-group">
+            <span class="zq_rec-group-tab zq_hand">考公·入党经典资料</span>
+            <div class="zq_rec-group-body" data-zq-rec-docs="party">
+                <a class="zq_rec-doc" href="24002120504张乾2.html">
+                    <span class="zq_rec-doc-ico" data-zq-icon="doc"></span>
+                    大学生入党申请书范文(十篇)
+                </a>
+                <a class="zq_rec-doc" href="24002120504张乾2.html">
+                    <span class="zq_rec-doc-ico" data-zq-icon="doc"></span>
+                    入党积极分子思想汇报范文共22篇
+                </a>
+            </div>
+        </div>
+
+        <div class="zq_rec-group">
+            <span class="zq_rec-group-tab zq_hand">实习、求职过关攻略</span>
+            <div class="zq_rec-group-body" data-zq-rec-docs="job">
+                <a class="zq_rec-doc" href="24002120504张乾2.html">
+                    <span class="zq_rec-doc-ico" data-zq-icon="doc"></span>
+                    个人求职应聘单页彩色通用简历模板
+                </a>
+                <a class="zq_rec-doc" href="24002120504张乾2.html">
+                    <span class="zq_rec-doc-ico" data-zq-icon="doc"></span>
+                    拒绝摆烂！大学必打卡20件事
+                </a>
+            </div>
+        </div>
+
+        <a class="zq_rec-more zq_hand" href="24002120504张乾2.html">更多免费资料<span data-zq-icon="chevronR"></span></a>
+    </section>
+
+    <!-- 底部固定按钮 -->
+    <button class="zq_rec-open zq_hand" type="button">打开大学搜题酱</button>
+
+    <!-- 底部导航（脚本生成） -->
+    <div data-zq-tabbar="recommend"></div>
+</div>
+<script src="zq_api.js"></script>
+<script src="zq_app.js"></script>
 </body>
 </html>

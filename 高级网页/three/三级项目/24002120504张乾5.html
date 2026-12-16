@@ -1,166 +1,183 @@
 <!DOCTYPE html>
+<!--
+姓名：张乾  学号：24002120504
+时间：2026-12-05 | 大模型：DeepSeek-V4.1-Flash
+-->
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>我的页面</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
-    <link rel="stylesheet" href="../iconfont.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#388BFF',
-                        vipCard: '#FFF3D9',
-                        orangeBtn: '#FF7A2F',
-                        redBadge: '#FF4D4F',
-                    }
-                }
-            }
-        }
-    </script>
-    <style type="text/tailwindcss">
-        @layer utilities {
-            .no-scrollbar::-webkit-scrollbar { display: none; }
-            .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        }
-        body {
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
-            background: #f7f8fa;
-        }
-    </style>
+    <title>作业帮大学版 - 我的</title>
+    <link rel="stylesheet" href="zq_app.css">
 </head>
-<body class="max-w-md mx-auto min-h-screen pb-20">
-    <!-- 顶部标题 + 图标区（可点击跳转） -->
-    <div class="px-4 pt-4 pb-3 flex justify-between items-center bg-white">
-        <span class="text-lg font-medium">我的</span>
-        <div class="flex gap-5 items-center text-xl text-gray-800">
-            <a href="24002120504张乾2.html" class="block" title="资料检索"><i class="iconfont icon-biaodan"></i></a>
-            <a href="24002120504张乾3.html" class="relative block" title="消息">
-                <i class="iconfont icon-xiaoxi"></i>
-                <span class="absolute -top-2 -right-2 bg-redBadge text-white text-xs px-1.5 rounded-full">32</span>
+<body>
+<div class="zq_app zq_app--me">
+    <!-- 蓝色头部 -->
+    <header class="zq_me-head">
+        <div class="zq_me-top">
+            <span class="zq_me-sign zq_hand"><span data-zq-icon="starFill"></span>每日签到</span>
+            <a href="24002120504张乾2.html" title="扫一扫"><span data-zq-icon="scan"></span></a>
+        </div>
+
+        <div class="zq_me-user" id="zq_meUser">
+            <span class="zq_me-avatar" data-zq-icon="user"></span>
+            <span class="zq_me-hi zq_hand zq_me-guest">HI，欢迎来作业帮</span>
+            <a class="zq_me-login zq_hand zq_me-guest" href="24002120504张乾6.html">登录/注册</a>
+            <div class="zq_me-info" id="zq_meInfo">
+                <div class="zq_me-idrow">
+                    <span class="zq_me-phone zq_hand" id="zq_mePhone">152****7183</span>
+                    <span class="zq_me-tag">Lv1</span>
+                    <span class="zq_me-tag">521</span>
+                </div>
+                <div class="zq_me-meta">
+                    <span class="zq_me-ach"><span data-zq-icon="starFill"></span>小成就</span>
+                    <span class="zq_me-school"><span data-zq-icon="cap"></span>填写学校</span>
+                    <span>邢台市</span>
+                    <i class="zq_me-divider"></i>
+                    <span>大三</span>
+                </div>
+            </div>
+            <span class="zq_me-arrow" data-zq-icon="chevronR"></span>
+        </div>
+
+        <!-- VIP 开通卡片 -->
+        <div class="zq_me-vip">
+            <div class="zq_me-vip-main">
+                <p class="zq_me-vip-title zq_hand">去开通VIP</p>
+                <p class="zq_me-vip-desc zq_hand">开通会员立享多重特权</p>
+                <p class="zq_me-vip-promo zq_hand">双12限时专享！年卡立减80元！<span data-zq-icon="chevronR"></span></p>
+                <button class="zq_me-vip-btn zq_hand" type="button">首月3.9元</button>
+                <svg class="zq_me-crown" viewBox="0 0 100 90" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="zq_crownSilver" x1="0" y1="0" x2="0.4" y2="1">
+                            <stop offset="0" stop-color="#FFFFFF"/>
+                            <stop offset=".38" stop-color="#EDF1F7"/>
+                            <stop offset=".62" stop-color="#B9C1D0"/>
+                            <stop offset="1" stop-color="#F3F6FA"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M16 58 9 27l22 13L50 15l19 25 22-13-7 31Z" fill="url(#zq_crownSilver)" stroke="#98A1B0" stroke-width="2.4" stroke-linejoin="round"/>
+                    <path d="M16 58h68l-3 16H19Z" fill="#DCE1E9" stroke="#98A1B0" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M40 40h6.5l3.5 11 3.5-11H60l-1.2 4.6h-2.6L52 66h-4l-4.2-21.4h-2.6Z" fill="#8E97A7"/>
+                    <circle cx="50" cy="14" r="5" fill="#FBFCFE" stroke="#98A1B0" stroke-width="1.8"/>
+                    <circle cx="8" cy="26" r="3.5" fill="#E6EAF1" stroke="#98A1B0" stroke-width="1.6"/>
+                    <circle cx="92" cy="26" r="3.5" fill="#E6EAF1" stroke="#98A1B0" stroke-width="1.6"/>
+                </svg>
+            </div>
+            <div class="zq_me-vip-links">
+                <a class="zq_me-vip-link zq_hand" href="24002120504张乾3.html">
+                    <span data-zq-icon="crown"></span><span class="zq_me-growthText">尊享专属特权</span>
+                </a>
+                <a class="zq_me-vip-link zq_hand" href="24002120504张乾3.html">
+                    <span data-zq-icon="crown"></span>会员中心
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 作业工具 -->
+    <section class="zq_me-card">
+        <div class="zq_me-card-title">
+            <h2 class="zq_hand">作业工具</h2>
+        </div>
+        <div class="zq_me-tools">
+            <a class="zq_me-tool zq_hand" href="24002120504张乾2.html">
+                <span data-zq-icon="history"></span><span>搜索记录</span>
             </a>
-            <a href="24002120504张乾5.html" class="block" title="历史记录"><i class="iconfont icon-shijian"></i></a>
+            <a class="zq_me-tool zq_hand" href="24002120504张乾2.html">
+                <span data-zq-icon="clock"></span><span>练习记录</span>
+            </a>
+            <a class="zq_me-tool zq_hand" href="24002120504张乾4.html">
+                <span data-zq-icon="star"></span><span>我的收藏</span>
+            </a>
+            <a class="zq_me-tool zq_hand" href="24002120504张乾2.html">
+                <span data-zq-icon="boxX"></span><span>错题本</span>
+            </a>
+            <a class="zq_me-tool zq_hand" href="24002120504张乾2.html">
+                <span data-zq-icon="folderQ"></span><span>资料求助</span>
+            </a>
         </div>
-    </div>
+    </section>
 
-    <!-- 用户信息头部 -->
-    <div class="px-4 mt-3">
-        <div class="bg-white rounded-2xl p-5">
-            <div class="flex items-center gap-4">
-                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center">
-                    <i class="iconfont icon-user text-3xl text-primary"></i>
-                </div>
-                <div class="flex-1">
-                    <p class="text-xl font-bold text-gray-900">152****7183</p>
-                    <p class="text-sm text-gray-500 mt-1">大三 · 邢台市</p>
-                </div>
-                <a href="24002120504张乾3.html" class="text-gray-400 block">
-                    <i class="fa fa-angle-right text-xl"></i>
-                </a>
-            </div>
-            <div class="grid grid-cols-3 mt-5 text-center">
-                <a href="24002120504张乾2.html" class="block">
-                    <p class="text-lg font-bold text-gray-900">12</p>
-                    <p class="text-xs text-gray-500 mt-1">我的资料</p>
-                </a>
-                <a href="24002120504张乾5.html" class="block">
-                    <p class="text-lg font-bold text-gray-900">38</p>
-                    <p class="text-xs text-gray-500 mt-1">浏览记录</p>
-                </a>
-                <a href="24002120504张乾4.html" class="block">
-                    <p class="text-lg font-bold text-gray-900">6</p>
-                    <p class="text-xs text-gray-500 mt-1">收藏内容</p>
-                </a>
-            </div>
+    <!-- 我的教辅 -->
+    <section class="zq_me-card">
+        <div class="zq_me-card-title">
+            <h2 class="zq_hand">我的教辅</h2>
+            <a class="zq_me-card-more zq_hand" href="24002120504张乾2.html">更多<span data-zq-icon="chevronR"></span></a>
         </div>
-    </div>
+        <div class="zq_me-books zq_no-scroll">
+            <a class="zq_me-book-add zq_hand" href="24002120504张乾2.html">
+                <span data-zq-icon="plus"></span>添加第一<br>本教辅
+            </a>
+            <a class="zq_me-book zq_me-book--1" href="24002120504张乾2.html">
+                <span class="zq_me-book-cover zq_hand">数学</span>
+                <i class="zq_me-book-badge">同学在看</i>
+            </a>
+            <a class="zq_me-book zq_me-book--2" href="24002120504张乾2.html">
+                <span class="zq_me-book-cover zq_hand">数学</span>
+                <i class="zq_me-book-badge">热门搜索</i>
+            </a>
+            <a class="zq_me-book zq_me-book--3" href="24002120504张乾2.html">
+                <span class="zq_me-book-cover zq_hand">数学</span>
+                <i class="zq_me-book-badge">同学在看</i>
+            </a>
+            <a class="zq_me-book zq_me-book--4" href="24002120504张乾2.html">
+                <span class="zq_me-book-cover zq_hand">语文</span>
+                <i class="zq_me-book-badge">热门搜索</i>
+            </a>
+        </div>
+    </section>
 
-    <!-- VIP入口 -->
-    <div class="px-4 mt-3">
-        <a href="24002120504张乾3.html" class="bg-vipCard rounded-2xl p-4 flex justify-between items-center block">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 bg-amber-100 rounded-full flex items-center justify-center">
-                    <i class="iconfont icon-a-235_huiyuan text-xl text-amber-600"></i>
-                </div>
-                <div>
-                    <p class="text-base font-bold text-amber-800">开通VIP会员</p>
-                    <p class="text-xs text-amber-700 mt-0.5">免费学习全部内容</p>
-                </div>
-            </div>
-            <span class="bg-orangeBtn text-white px-4 py-1.5 rounded-full text-sm">去开通</span>
-        </a>
-    </div>
+    <!-- 商城 -->
+    <section class="zq_me-card">
+        <div class="zq_me-card-title">
+            <h2 class="zq_hand">商城</h2>
+            <a class="zq_me-card-more zq_hand" href="24002120504张乾3.html">学习机P70重磅上市！<span data-zq-icon="chevronR"></span></a>
+        </div>
+        <div class="zq_me-mall">
+            <a class="zq_me-mall-item zq_hand" href="24002120504张乾3.html">
+                <span data-zq-icon="pen"></span>学习笔
+            </a>
+            <a class="zq_me-mall-item zq_hand" href="24002120504张乾3.html">
+                <span data-zq-icon="tablet"></span>学习机
+            </a>
+            <a class="zq_me-mall-item zq_hand" href="24002120504张乾3.html">
+                <span data-zq-icon="flame"></span>学练机
+            </a>
+            <a class="zq_me-mall-item zq_hand" href="24002120504张乾3.html">
+                <span data-zq-icon="printer"></span>喵喵机
+            </a>
+        </div>
+    </section>
 
     <!-- 功能列表 -->
-    <div class="px-4 mt-3">
-        <div class="bg-white rounded-2xl divide-y">
-            <a href="24002120504张乾2.html" class="flex justify-between items-center px-5 py-4 block">
-                <div class="flex items-center gap-3">
-                    <i class="iconfont icon-biaoqian text-lg text-primary"></i>
-                    <span class="text-base text-gray-800">下载管理</span>
-                </div>
-                <i class="fa fa-angle-right text-gray-400"></i>
-            </a>
-            <a href="24002120504张乾5.html" class="flex justify-between items-center px-5 py-4 block">
-                <div class="flex items-center gap-3">
-                    <i class="iconfont icon-shijian text-lg text-primary"></i>
-                    <span class="text-base text-gray-800">学习记录</span>
-                </div>
-                <i class="fa fa-angle-right text-gray-400"></i>
-            </a>
-            <a href="24002120504张乾3.html" class="flex justify-between items-center px-5 py-4 block">
-                <div class="flex items-center gap-3">
-                    <i class="iconfont icon-xiaoxi text-lg text-primary"></i>
-                    <span class="text-base text-gray-800">消息通知</span>
-                    <span class="bg-redBadge text-white text-xs px-1.5 rounded-full">32</span>
-                </div>
-                <i class="fa fa-angle-right text-gray-400"></i>
-            </a>
-            <a href="24002120504张乾4.html" class="flex justify-between items-center px-5 py-4 block">
-                <div class="flex items-center gap-3">
-                    <i class="iconfont icon-gougou text-lg text-primary"></i>
-                    <span class="text-base text-gray-800">我的推荐</span>
-                </div>
-                <i class="fa fa-angle-right text-gray-400"></i>
-            </a>
-            <a href="24002120504张乾1.html" class="flex justify-between items-center px-5 py-4 block">
-                <div class="flex items-center gap-3">
-                    <i class="iconfont icon-a-235_zhuye text-lg text-primary"></i>
-                    <span class="text-base text-gray-800">返回首页</span>
-                </div>
-                <i class="fa fa-angle-right text-gray-400"></i>
-            </a>
-        </div>
-    </div>
+    <nav class="zq_me-list">
+        <a class="zq_me-row zq_hand" href="24002120504张乾3.html">
+            我的订单<span class="zq_me-row-note">商城订单</span><span data-zq-icon="chevronR"></span>
+        </a>
+        <a class="zq_me-row zq_hand" href="24002120504张乾3.html">
+            学分兑换<span data-zq-icon="chevronR"></span>
+        </a>
+        <a class="zq_me-row zq_hand" href="24002120504张乾3.html">
+            会员购买记录<span class="zq_me-row-note">VIP、SVIP、听学、写作</span><span data-zq-icon="chevronR"></span>
+        </a>
+        <a class="zq_me-row zq_hand" href="24002120504张乾3.html">
+            我的卡券<span class="zq_me-row-note">优惠券、礼品卡</span><span data-zq-icon="chevronR"></span>
+        </a>
+        <a class="zq_me-row zq_hand" href="24002120504张乾3.html">
+            学币&余额<span data-zq-icon="chevronR"></span>
+        </a>
+        <a class="zq_me-row zq_hand" href="24002120504张乾1.html">
+            客服中心<span data-zq-icon="chevronR"></span>
+        </a>
+        <a class="zq_me-row zq_hand" href="24002120504张乾1.html">
+            设置<span data-zq-icon="chevronR"></span>
+        </a>
+    </nav>
 
-    <!-- 底部Tab导航 -->
-    <div class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white shadow-md">
-        <div class="grid grid-cols-5 py-3">
-            <a href="24002120504张乾1.html" class="text-center text-gray-500 block">
-                <i class="iconfont icon-a-235_zhuye text-xl block"></i>
-                <div class="text-xs mt-1">首页</div>
-            </a>
-            <a href="24002120504张乾2.html" class="text-center text-gray-500 block">
-                <i class="iconfont icon-biaoqian text-xl block"></i>
-                <div class="text-xs mt-1">资料库</div>
-            </a>
-            <a href="24002120504张乾3.html" class="text-center text-gray-500 block">
-                <i class="iconfont icon-a-235_huiyuan text-xl block"></i>
-                <div class="text-xs mt-1">VIP</div>
-            </a>
-            <a href="24002120504张乾4.html" class="text-center text-gray-500 block">
-                <i class="iconfont icon-gougou text-xl block"></i>
-                <div class="text-xs mt-1">推荐</div>
-            </a>
-            <a href="24002120504张乾5.html" class="text-center text-primary relative block">
-                <span class="absolute top-0 right-4 w-2 h-2 bg-redBadge rounded-full"></span>
-                <i class="iconfont icon-user text-xl block"></i>
-                <div class="text-xs mt-1">我</div>
-            </a>
-        </div>
-    </div>
+    <!-- 底部导航（脚本生成） -->
+    <div data-zq-tabbar="me" data-zq-me-label="签到有礼"></div>
+</div>
+<script src="zq_app.js"></script>
 </body>
 </html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<!--
+姓名：张乾  学号：24002120504
+时间：2026-12-15 | 大模型：DeepSeek-V4.1-Flash
+说明：密码登录页（纯原生 HTML/CSS/JS，图标全部内联 SVG，无任何外部资源）
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>作业帮大学版 - 密码登录</title>
+    <link rel="stylesheet" href="zq_app.css">
+</head>
+<body>
+<div class="zq_app zq_app--login">
+    <!-- 左上角关闭 -->
+    <button class="zq_login-close" type="button" id="zq_loginClose" aria-label="关闭">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+    </button>
+
+    <div class="zq_login-main">
+        <!-- 品牌与标题 -->
+        <div class="zq_login-brand">
+            <span class="zq_login-logo">100</span>
+            <h1 class="zq_login-title" id="zq_loginTitle">密码登录</h1>
+        </div>
+        <p class="zq_login-sub" id="zq_loginSub">请输入密码直接登录</p>
+
+        <!-- 登录 / 注册 切换 -->
+        <div class="zq_login-tabs" id="zq_loginTabs">
+            <button class="zq_login-tab zq_login-tab--on" type="button" data-zq-mode="login">密码登录</button>
+            <button class="zq_login-tab" type="button" data-zq-mode="register">注册新账号</button>
+        </div>
+
+        <!-- 表单 -->
+        <form class="zq_login-form" id="zq_loginForm" autocomplete="on" novalidate>
+            <div class="zq_login-field" id="zq_phoneField">
+                <input type="tel" id="zq_phone" name="zq_phone" maxlength="11"
+                       placeholder="请输入手机号码" inputmode="numeric" autocomplete="tel">
+            </div>
+
+            <div class="zq_login-field" id="zq_pwdField">
+                <input type="password" id="zq_pwd" name="zq_pwd" maxlength="20"
+                       placeholder="请输入密码" autocomplete="current-password">
+                <button class="zq_login-eye" type="button" id="zq_eye" aria-label="显示密码">
+                    <svg id="zq_eyeClosed" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 10.6c2.7 3.5 5.7 5.2 9 5.2s6.3-1.7 9-5.2" fill="none"
+                              stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                        <path d="M6.5 14.2 5.2 16.4M12 15.4v2.5M17.5 14.2l1.3 2.2" fill="none"
+                              stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                    </svg>
+                    <svg id="zq_eyeOpen" viewBox="0 0 24 24" aria-hidden="true" hidden>
+                        <path d="M2.6 12S6 6.2 12 6.2 21.4 12 21.4 12 18 17.8 12 17.8 2.6 12 2.6 12Z"
+                              fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                        <circle cx="12" cy="12" r="2.9" fill="none" stroke="currentColor" stroke-width="1.7"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- 注册模式下显示：昵称 -->
+            <div class="zq_login-field zq_login-field--hide" id="zq_nickField">
+                <input type="text" id="zq_nick" name="zq_nick" maxlength="20" placeholder="请输入昵称（选填）">
+            </div>
+
+            <a class="zq_login-forgot" href="javascript:;" id="zq_forgot">忘记密码</a>
+
+            <button class="zq_login-btn" type="submit" id="zq_submitBtn">登录</button>
+
+            <div class="zq_login-agree" id="zq_agree" role="checkbox" aria-checked="false" tabindex="0">
+                <span class="zq_login-radio" id="zq_agreeBox"></span>
+                <p>同意用户服务协议、隐私政策及儿童用户隐私政策</p>
+            </div>
+        </form>
+
+        <!-- 更多登录方式 -->
+        <div class="zq_login-more">
+            <button class="zq_login-moreBtn zq_login-moreBtn--up" type="button" id="zq_moreBtn" aria-expanded="true">
+                更多登录方式
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+
+            <div class="zq_login-ways" id="zq_ways">
+                <button class="zq_login-way" type="button" data-zq-way="微信登录" aria-label="微信登录">
+                    <svg viewBox="0 0 40 40" aria-hidden="true">
+                        <circle cx="20" cy="20" r="19" fill="#1AC55E"/>
+                        <path d="M16.6 11.2c-5 0-9 3.1-9 7 0 2.2 1.3 4.2 3.3 5.5l-.9 2.8 3.2-1.6c1 .3 2.2.5 3.4.5h.6c-.2-.7-.3-1.4-.3-2.1 0-4 4-7.2 9-7.2.4 0 .8 0 1.2.1-1.3-2.9-5-5-10.5-5Z" fill="#fff"/>
+                        <path d="M38 23.9c0-3.3-3.3-6-7.4-6s-7.4 2.7-7.4 6 3.3 6 7.4 6c.9 0 1.8-.1 2.6-.4l2.6 1.4-.7-2.4c1.8-1.1 2.9-2.8 2.9-4.6Z" fill="#fff"/>
+                        <circle cx="13.6" cy="16.6" r="1.2" fill="#1AC55E"/>
+                        <circle cx="19.6" cy="16.6" r="1.2" fill="#1AC55E"/>
+                        <circle cx="27.6" cy="22.2" r="1" fill="#1AC55E"/>
+                        <circle cx="33" cy="22.2" r="1" fill="#1AC55E"/>
+                    </svg>
+                </button>
+
+                <button class="zq_login-way" type="button" data-zq-way="QQ登录" aria-label="QQ登录">
+                    <svg viewBox="0 0 40 40" aria-hidden="true">
+                        <circle cx="20" cy="20" r="19" fill="#12B7F5"/>
+                        <path d="M20 8.6c-4.6 0-7.4 3.6-7.4 8.5 0 1.1-.1 2.2-.3 3.1-.7.6-2 2-2 3.1 0 .8.5 1.4 1.1 1.4.4 0 .8-.3 1.2-.8.2 1.6 1 2.9 2.1 3.9 1.1.9 2.8 1.5 5.3 1.5s4.2-.6 5.3-1.5c1.1-1 1.9-2.3 2.1-3.9.4.5.8.8 1.2.8.6 0 1.1-.6 1.1-1.4 0-1.1-1.3-2.5-2-3.1-.2-.9-.3-2-.3-3.1 0-4.9-2.8-8.5-7.4-8.5Z" fill="#fff"/>
+                        <ellipse cx="16.6" cy="15.3" rx="1.5" ry="1.9" fill="#12B7F5"/>
+                        <ellipse cx="23.4" cy="15.3" rx="1.5" ry="1.9" fill="#12B7F5"/>
+                        <path d="m18.4 20.4 1.6 1.4 1.6-1.4" fill="none" stroke="#F5A623" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M15.6 25.4c2.8 1.6 6 1.6 8.8 0" fill="none" stroke="#F5A623" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </button>
+
+                <button class="zq_login-way" type="button" data-zq-way="支付宝登录" aria-label="支付宝登录">
+                    <svg viewBox="0 0 40 40" aria-hidden="true">
+                        <rect x="1.5" y="1.5" width="37" height="37" rx="9" fill="#1677FF"/>
+                        <text x="20" y="27.5" text-anchor="middle" font-size="21" font-weight="700"
+                              fill="#fff" font-family="'Microsoft YaHei','PingFang SC',sans-serif">支</text>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="zq_login-toast" id="zq_loginToast" role="status" aria-live="polite"></div>
+</div>
+<script src="zq_app.js"></script>
+</body>
+</html>

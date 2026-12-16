@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!--
+姓名：张乾  学号：24002120504
+时间：2026-12-11 | 大模型：DeepSeek-V4.1-Flash
+说明：资料详情页，按截图还原试卷预览、翻页、收藏、分享与下载入口，内容由后端接口提供
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>资料详情</title>
+    <link rel="stylesheet" href="zq_app.css">
+</head>
+<body>
+<div class="zq_app zq_app--doc">
+    <header class="zq_doc-head">
+        <button type="button" class="zq_doc-icon" data-zq-doc-back aria-label="返回">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                 stroke-linecap="round" stroke-linejoin="round"><path d="M14.6 5.4 8 12l6.6 6.6"/></svg>
+        </button>
+        <h1>资料详情</h1>
+        <div class="zq_doc-tools">
+            <button type="button" class="zq_doc-icon zq_doc-icon--star" data-zq-doc-star aria-label="收藏">
+                <svg class="zq_doc_starLine" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8L12 3.6Z"/>
+                </svg>
+                <svg class="zq_doc_starFill" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path fill="currentColor" stroke="none"
+                          d="M12 3.2l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L2.9 9.8l6.2-.9L12 3.2Z"/>
+                </svg>
+            </button>
+            <button type="button" class="zq_doc-icon" data-zq-doc-feedback aria-label="反馈">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4.6 5h14.8v11.2h-8l-4 3.2v-3.2H4.6V5Z"/>
+                    <path d="M12 8.2v3.6"/>
+                    <circle cx="12" cy="14.5" r=".8" fill="currentColor" stroke="none"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="zq_doc-body">
+        <div class="zq_doc-viewer">
+            <span class="zq_doc-badge" data-zq-doc-badge>1/9</span>
+            <article class="zq_doc-paper" data-zq-doc-paper></article>
+        </div>
+    </main>
+
+    <div class="zq_doc-pager">
+        <button type="button" data-zq-doc-prev aria-label="上一页">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                 stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 14.4 12 8.8l5.6 5.6"/></svg>
+        </button>
+        <span data-zq-doc-pager>1</span>
+        <button type="button" data-zq-doc-next aria-label="下一页">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                 stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 9.6 12 15.2l5.6-5.6"/></svg>
+        </button>
+    </div>
+
+    <div class="zq_doc-actions">
+        <button type="button" class="zq_doc-share" data-zq-doc-share>分享</button>
+        <button type="button" class="zq_doc-download" data-zq-doc-download>下载到手机</button>
+    </div>
+
+    <div class="zq_doc-toast" data-zq-doc-toast></div>
+</div>
+<script src="zq_doc.js"></script>
+</body>
+</html>
