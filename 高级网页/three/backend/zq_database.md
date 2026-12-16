@@ -80,3 +80,30 @@ INSERT INTO zq_document_pages (zq_doc_id, zq_page_no, zq_html) VALUES
 (1, 8, '<div class="zq_exam-head"><p class="zq_exam-school">清华大学《大学英语》</p><p class="zq_exam-term">2022-2023学年第一学期期末试卷</p></div><p class="zq_exam-h">参考答案与听力原文</p><p class="zq_exam-p">1-5: B B A C D<br>6-10: C A A B D<br>11-15: C A B B C<br>16-20: B B A D B<br>21-25: C B A D C</p><p class="zq_exam-p">26-30: L H N O B<br>31-35: G M D E J</p><p class="zq_exam-p">46-50: B B A C D<br>51-55: A D C B A</p><p class="zq_exam-p">Translation 参考译文：<br>Traditional Chinese festivals carry rich history and culture. The Spring Festival is the most important one, when family members return home from different places to enjoy a reunion dinner, put up spring couplets and set off fireworks. The Mid Autumn Festival features moon watching and mooncakes, which stand for reunion and missing loved ones. These festivals not only help people relax, but also strengthen the ties between families and communities.</p>'),
 (1, 9, '<div class="zq_exam-head"><p class="zq_exam-school">清华大学《大学英语》</p><p class="zq_exam-term">2022-2023学年第一学期期末试卷</p></div><p class="zq_exam-h">答题卡</p><p class="zq_exam-p">学校：____________　姓名：____________　学号：____________</p><p class="zq_exam-p">Part I Writing</p><p class="zq_exam-p">____________________________________________________________________________</p><p class="zq_exam-p">____________________________________________________________________________</p><p class="zq_exam-p">____________________________________________________________________________</p><p class="zq_exam-p">Part II Listening Comprehension</p><p class="zq_exam-p">1. A B C D　　2. A B C D　　3. A B C D　　4. A B C D<br>5. A B C D　　6. A B C D　　7. A B C D　　8. A B C D</p><p class="zq_exam-p">本资料由作业帮大学版整理，仅供学习交流使用。</p>');
 ```
+
+## 2026-12-16 用户表 zq_users（建表 + 测试数据）
+
+```sql
+-- 建表
+CREATE TABLE IF NOT EXISTS zq_users (
+  zq_id INT AUTO_INCREMENT PRIMARY KEY COMMENT '用户ID',
+  zq_phone VARCHAR(20) NOT NULL UNIQUE COMMENT '手机号（登录账号）',
+  zq_password VARCHAR(100) NOT NULL COMMENT '密码（bcrypt 哈希）',
+  zq_nickname VARCHAR(50) DEFAULT NULL COMMENT '昵称',
+  zq_role VARCHAR(20) NOT NULL DEFAULT 'user' COMMENT '角色：user 普通用户 / admin 管理员',
+  zq_status TINYINT NOT NULL DEFAULT 1 COMMENT '状态：1 正常 / 0 禁用',
+  zq_created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  zq_updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户表';
+
+-- 测试数据（密码统一为 123456，已 bcrypt 加密）
+INSERT INTO zq_users (zq_phone, zq_password, zq_nickname, zq_role, zq_status) VALUES
+('13800000001', '$2b$10$hkM6R0J1ONWKpqUNsiLrReGtTd8GpUGG/QUHJVSvIabb.OyMj1/Q.', '张同学', 'user', 1),
+('13800000002', '$2b$10$hkM6R0J1ONWKpqUNsiLrReGtTd8GpUGG/QUHJVSvIabb.OyMj1/Q.', '李同学', 'user', 1),
+('13800000003', '$2b$10$hkM6R0J1ONWKpqUNsiLrReGtTd8GpUGG/QUHJVSvIabb.OyMj1/Q.', '王同学', 'user', 1),
+('13800000004', '$2b$10$hkM6R0J1ONWKpqUNsiLrReGtTd8GpUGG/QUHJVSvIabb.OyMj1/Q.', '赵同学', 'user', 1),
+('13800000005', '$2b$10$hkM6R0J1ONWKpqUNsiLrReGtTd8GpUGG/QUHJVSvIabb.OyMj1/Q.', '刘同学', 'user', 1),
+('13800000006', '$2b$10$hkM6R0J1ONWKpqUNsiLrReGtTd8GpUGG/QUHJVSvIabb.OyMj1/Q.', '陈同学', 'user', 1),
+('13800000007', '$2b$10$hkM6R0J1ONWKpqUNsiLrReGtTd8GpUGG/QUHJVSvIabb.OyMj1/Q.', '杨同学', 'user', 1),
+('13800000008', '$2b$10$hkM6R0J1ONWKpqUNsiLrReGtTd8GpUGG/QUHJVSvIabb.OyMj1/Q.', '管理员', 'admin', 1);
+```
