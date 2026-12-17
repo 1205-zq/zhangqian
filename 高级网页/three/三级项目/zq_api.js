@@ -35,6 +35,19 @@
     return zqMatch ? zqMatch[1] : '--';
   }
 
+  // 把数据库里的图片地址转成可访问的完整 URL：
+  //   - 空 / 无 → 返回空字符串
+  //   - /uploads/xxx → 拼上后端域名
+  //   - http(s)://  → 原样返回
+  function zqResolveImgUrl(zqUrl) {
+    if (!zqUrl) return '';
+    zqUrl = String(zqUrl).trim();
+    if (!zqUrl) return '';
+    if (/^https?:\/\//i.test(zqUrl)) return zqUrl;
+    if (zqUrl.charAt(0) === '/') return ZQ_API_BASE + zqUrl;
+    return ZQ_API_BASE + '/' + zqUrl;
+  }
+
   function zqYear(zqTime) {
     return zqTime ? String(zqTime).slice(0, 4) : '2026';
   }
@@ -77,9 +90,14 @@
     var zqItems = zqByCategory(zqList, '周边商品');
     if (!zqItems.length) return;
     zqBox.innerHTML = zqItems.map(function (zqItem) {
+      var zqImgUrl = zqResolveImgUrl(zqItem.zqImgUrl);
+      // 有图片地址就显示真图，没有就回退到原来的渐变色块 + 标题文字
+      var zqPicInner = zqImgUrl
+        ? '<img class="zq_vip-good-img" src="' + zqEsc(zqImgUrl) + '" alt="' + zqEsc(zqItem.zqTitle) + '" loading="lazy">'
+        : zqEsc(zqItem.zqTitle);
+      var zqPicCls = 'zq_vip-good-pic' + (zqImgUrl ? ' zq_vip-good-pic--has-img' : ' zq_vip-good-pic--' + zqPicClass(zqItem.zqTitle));
       return '<a class="zq_vip-good" href="#">' +
-        '<span class="zq_vip-good-pic zq_vip-good-pic--' + zqPicClass(zqItem.zqTitle) + '">' +
-        zqEsc(zqItem.zqTitle) + '</span>' +
+        '<span class="' + zqPicCls + '">' + zqPicInner + '</span>' +
         '<p class="zq_vip-good-name">' + zqEsc(zqItem.zqTitle) + '</p>' +
         '<p class="zq_vip-good-price">¥ ' + zqEsc(zqPrice(zqItem.zqDescription)) + '</p></a>';
     }).join('');
@@ -95,10 +113,15 @@
       var zqName = zqItem.zqTitle.replace(/[（(].*?[)）]/g, '').replace('教材答案', '').trim();
       var zqLine1 = zqName.slice(0, 6);
       var zqLine2 = zqName.slice(6, 12);
+      var zqImgUrl = zqResolveImgUrl(zqItem.zqImgUrl);
+      // 有封面图就用真图，没有就回退到原来的渐变封面 + 标题文字
+      var zqCoverInner = zqImgUrl
+        ? '<img class="zq_rec-book-img" src="' + zqEsc(zqImgUrl) + '" alt="' + zqEsc(zqItem.zqTitle) + '" loading="lazy">'
+        : zqEsc(zqLine1) + (zqLine2 ? '<br>' + zqEsc(zqLine2) : '');
+      var zqCoverCls = 'zq_rec-book-cover' + (zqImgUrl ? ' zq_rec-book-cover--has-img' : ' zq_rec-book-cover--' + ((zqIndex % 8) + 1));
       return '<a class="zq_rec-book" href="24002120504张乾2.html">' +
-        '<span class="zq_rec-book-cover zq_rec-book-cover--' + ((zqIndex % 8) + 1) + '">' +
-        zqEsc(zqLine1) + (zqLine2 ? '<br>' + zqEsc(zqLine2) : '') +
-        '</span><p class="zq_rec-book-name">' + zqEsc(zqItem.zqTitle) + '</p></a>';
+        '<span class="' + zqCoverCls + '">' + zqCoverInner + '</span>' +
+        '<p class="zq_rec-book-name">' + zqEsc(zqItem.zqTitle) + '</p></a>';
     }).join('');
   }
 

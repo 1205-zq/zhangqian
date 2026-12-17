@@ -1,6 +1,6 @@
 /*
 姓名：张乾  学号：24002120504
-时间：2026-12-16 | 大模型：DeepSeek-V4.1-Flash
+时间：2026-12-17 | 大模型：DeepSeek-V4.1-Flash
 说明：JWT 鉴权中间件，校验 Authorization: Bearer <token>，通过后挂载 req.user
 */
 const zq_jwt = require('jsonwebtoken');
@@ -31,4 +31,18 @@ function zq_admin(req, res, next) {
     next();
 }
 
-module.exports = { zq_auth, zq_admin };
+// 可选登录校验：有 token 则解析并挂载 req.user，无 token 也放行（用于客服会话等游客可用的接口）
+function zq_authOptional(req, res, next) {
+    const zq_header = req.headers['authorization'] || '';
+    const zq_token = zq_header.startsWith('Bearer ') ? zq_header.slice(7) : null;
+    if (zq_token) {
+        try {
+            req.user = zq_jwt.verify(zq_token, zq_SECRET);
+        } catch (e) {
+            req.user = null;
+        }
+    }
+    next();
+}
+
+module.exports = { zq_auth, zq_admin, zq_authOptional };

@@ -1,7 +1,7 @@
 /*
 姓名：张乾  学号：24002120504
-时间：2026-12-16 | 大模型：DeepSeek-V4.1-Flash
-说明：作业帮大学版五页共用脚本，负责本地 SVG 图标渲染、底部导航生成与“换一换”交互
+时间：2026-12-17 | 大模型：DeepSeek-V4.1-Flash
+说明：作业帮大学版八页共用脚本，负责本地 SVG 图标渲染、底部导航生成与“换一换”交互
 */
 
 (function () {
@@ -41,6 +41,8 @@
         user: '<circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.7-3.6 3.5-5.6 7.2-5.6s6.5 2 7.2 5.6"/>',
         play: '<circle cx="12" cy="12" r="8.6"/><path d="M10.4 8.6l5 3.4-5 3.4V8.6Z" fill="currentColor" stroke="none"/>',
         check: '<path d="M5 12.6l4.6 4.6L19 7.4"/>',
+        shield: '<path d="M12 3.4 5.6 5.8v5.4c0 4.2 2.7 7.5 6.4 9.4 3.7-1.9 6.4-5.2 6.4-9.4V5.8L12 3.4Z"/><path d="M9.4 11.6l1.8 1.8 3.4-3.6"/>',
+        pandaBot: '<circle cx="6.3" cy="5.4" r="3.1" fill="currentColor" stroke="none"/><circle cx="17.7" cy="5.4" r="3.1" fill="currentColor" stroke="none"/><ellipse cx="8.7" cy="12.6" rx="2.7" ry="3.3" fill="currentColor" stroke="none" transform="rotate(-16 8.7 12.6)"/><ellipse cx="15.3" cy="12.6" rx="2.7" ry="3.3" fill="currentColor" stroke="none" transform="rotate(16 15.3 12.6)"/><circle cx="8.9" cy="12.2" r="0.95" fill="#fff" stroke="none"/><circle cx="15.1" cy="12.2" r="0.95" fill="#fff" stroke="none"/><ellipse cx="12" cy="17.6" rx="1.7" ry="1.2" fill="currentColor" stroke="none"/>',
         share: '<path d="M12 3.6v10.6"/><path d="M7.8 7.4 12 3.2l4.2 4.2"/><path d="M5 12.6v6.2c0 .8.6 1.4 1.4 1.4h11.2c.8 0 1.4-.6 1.4-1.4v-6.2"/>',
         shop: '<path d="M4.6 9.4 6.4 4.8h11.2l1.8 4.6"/><path d="M4 9.4h16l-1.2 10.2H5.2L4 9.4Z"/><path d="M8.4 9.4a3.6 3.6 0 0 0 7.2 0"/>',
         pk: '<circle cx="12" cy="12" r="8.6"/><text x="12" y="14.8" text-anchor="middle" font-size="7" font-weight="700" font-family="Arial, sans-serif" fill="currentColor" stroke="none">PK</text>',
@@ -76,6 +78,9 @@
     for (var zq_i = 0; zq_i < zq_iconNodes.length; zq_i++) {
         zq_iconNodes[zq_i].innerHTML = zq_svg(zq_iconNodes[zq_i].getAttribute('data-zq-icon'));
     }
+
+    /* 供动态插入的节点复用同一套图标 */
+    window.zq_svgIcon = zq_svg;
 
     /* 底部五个 Tab 配置 */
     var zq_tabs = [
@@ -1090,4 +1095,268 @@
             zq_el.classList.remove('zq_settings-toast--on');
         }, 1600);
     }
+})();
+
+/* ---------- 页面 7：听学（排行榜切换 / 筛选 / 收藏） ---------- */
+(function () {
+    'use strict';
+
+    var zq_listenApp = document.querySelector('.zq_app--listen');
+    if (!zq_listenApp) return;
+
+    // 学科排行 / 素养排行 选项卡切换
+    var zq_rankTabs = document.querySelectorAll('[data-zq-listen-tab]');
+    var zq_rankPanels = document.querySelectorAll('[data-zq-listen-panel]');
+    for (var zq_r = 0; zq_r < zq_rankTabs.length; zq_r++) {
+        zq_rankTabs[zq_r].addEventListener('click', function () {
+            var zq_key = this.getAttribute('data-zq-listen-tab');
+            for (var zq_m = 0; zq_m < zq_rankTabs.length; zq_m++) {
+                zq_rankTabs[zq_m].classList.toggle('zq_listen-rank-tab--on', zq_rankTabs[zq_m] === this);
+            }
+            for (var zq_n = 0; zq_n < zq_rankPanels.length; zq_n++) {
+                zq_rankPanels[zq_n].classList.toggle(
+                    'zq_listen-ranks--hide',
+                    zq_rankPanels[zq_n].getAttribute('data-zq-listen-panel') !== zq_key
+                );
+            }
+        });
+    }
+
+    // 大家都在听 分类筛选
+    var zq_chipBox = document.querySelector('[data-zq-listen-chips]');
+    if (zq_chipBox) {
+        zq_chipBox.addEventListener('click', function (e) {
+            var zq_chip = e.target.closest('.zq_listen-chip');
+            if (!zq_chip) return;
+            var zq_all = zq_chipBox.querySelectorAll('.zq_listen-chip');
+            for (var zq_p = 0; zq_p < zq_all.length; zq_p++) {
+                zq_all[zq_p].classList.remove('zq_listen-chip--on');
+            }
+            zq_chip.classList.add('zq_listen-chip--on');
+            console.log('[zq_listen] 切换筛选：' + zq_chip.textContent);
+        });
+    }
+
+    // 必背知识 收藏
+    var zq_fav = document.querySelector('[data-zq-listen-fav]');
+    if (zq_fav) {
+        zq_fav.addEventListener('click', function () {
+            var zq_on = zq_fav.classList.toggle('zq_listen-fav--on');
+            zq_fav.textContent = zq_on ? '已收藏' : '收藏';
+            console.log('[zq_listen] 收藏状态：' + (zq_on ? '已收藏' : '未收藏'));
+        });
+    }
+})();
+
+/* ---------- 页面 3/7/8：VIP、听学、志愿头部登录态回显 ---------- */
+(function () {
+    'use strict';
+
+    var zq_vipName = document.getElementById('zqVipName');
+    var zq_wishName = document.getElementById('zqWishPhone');
+    var zq_payName = document.getElementById('zqListenPayName');
+    if (!zq_vipName && !zq_wishName && !zq_payName) return;
+
+    var zq_token = null;
+    var zq_user = null;
+    try {
+        zq_token = localStorage.getItem('zq_user_token');
+        var zq_raw = localStorage.getItem('zq_user_info');
+        if (zq_raw) zq_user = JSON.parse(zq_raw);
+    } catch (e) {
+        console.error('[zq_member] 读取登录状态失败', e);
+    }
+
+    // 未登录：保持“注册登录”初始文案
+    if (!zq_token || !zq_user || !zq_user.zqPhone) return;
+
+    var zq_phone = String(zq_user.zqPhone);
+    var zq_show = zq_phone.length >= 7
+        ? zq_phone.slice(0, 3) + '****' + zq_phone.slice(-4)
+        : zq_phone;
+
+    // VIP 页
+    if (zq_vipName) {
+        zq_vipName.textContent = zq_show;
+        zq_vipName.removeAttribute('href');
+        var zq_vipLv = document.getElementById('zqVipLv');
+        if (zq_vipLv) zq_vipLv.removeAttribute('hidden');
+        var zq_vipDesc = document.getElementById('zqVipDesc');
+        if (zq_vipDesc) zq_vipDesc.textContent = 'VIP会员免费学习所有内容';
+    }
+
+    // 志愿页
+    if (zq_wishName) {
+        zq_wishName.textContent = zq_show;
+        zq_wishName.removeAttribute('href');
+        var zq_wishDesc = document.getElementById('zqWishDesc');
+        if (zq_wishDesc) zq_wishDesc.textContent = '开通会员免费学习所有内容';
+    }
+
+    // 听学页底部开通条
+    if (zq_payName) {
+        zq_payName.textContent = zq_show;
+        zq_payName.removeAttribute('hidden');
+    }
+
+    console.log('[zq_member] 已登录，会员头部显示：' + zq_show);
+})();
+
+/* ---------- 页面 9：在线客服（历史记录与对答全部走后端） ---------- */
+(function () {
+    'use strict';
+
+    var zq_chatApp = document.querySelector('.zq_app--chat');
+    if (!zq_chatApp) return;
+
+    var ZQ_CHAT_API = 'http://localhost:8504/api/chat/messages';
+    var zq_scroll = document.getElementById('zq_chatScroll');
+    var zq_log = document.getElementById('zq_chatLog');
+    var zq_form = document.getElementById('zq_chatForm');
+    var zq_input = document.getElementById('zq_chatInput');
+
+    var zq_token = null;
+    var zq_user = null;
+    try {
+        zq_token = localStorage.getItem('zq_user_token');
+        var zq_raw = localStorage.getItem('zq_user_info');
+        if (zq_raw) zq_user = JSON.parse(zq_raw);
+    } catch (e) {
+        console.error('[zq_chat] 读取登录状态失败', e);
+    }
+
+    // 登录用户按账号维度归档，游客按浏览器会话标识归档
+    var zq_session;
+    if (zq_token && zq_user && zq_user.zqId) {
+        zq_session = 'u' + zq_user.zqId;
+    } else {
+        zq_session = localStorage.getItem('zq_chat_session');
+        if (!zq_session) {
+            zq_session = 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+            localStorage.setItem('zq_chat_session', zq_session);
+        }
+    }
+
+    function zq_headers() {
+        var zq_h = { 'Content-Type': 'application/json' };
+        if (zq_token) {
+            zq_h.Authorization = 'Bearer ' + zq_token;
+        }
+        return zq_h;
+    }
+
+    function zq_fmtTime(zq_value) {
+        var zq_date = zq_value ? new Date(zq_value) : new Date();
+        if (isNaN(zq_date.getTime())) {
+            zq_date = new Date();
+        }
+        var zq_pad = function (zq_n) {
+            return zq_n < 10 ? '0' + zq_n : '' + zq_n;
+        };
+        return zq_pad(zq_date.getHours()) + ':' + zq_pad(zq_date.getMinutes()) + ':' + zq_pad(zq_date.getSeconds());
+    }
+
+    function zq_scrollBottom() {
+        zq_scroll.scrollTop = zq_scroll.scrollHeight;
+    }
+
+    // 渲染一条消息：bot 带头像与时间，user 右对齐
+    function zq_addMessage(zq_role, zq_content, zq_time) {
+        var zq_item = document.createElement('div');
+        zq_item.className = 'zq_chat-item';
+
+        if (zq_role === 'bot') {
+            var zq_meta = document.createElement('p');
+            zq_meta.className = 'zq_chat-meta';
+            zq_meta.textContent = '智能机器人 ' + zq_fmtTime(zq_time);
+
+            var zq_line = document.createElement('div');
+            zq_line.className = 'zq_chat-line';
+
+            var zq_avatar = document.createElement('span');
+            zq_avatar.className = 'zq_chat-avatar';
+            if (window.zq_svgIcon) {
+                zq_avatar.innerHTML = window.zq_svgIcon('pandaBot');
+            }
+
+            var zq_bubble = document.createElement('div');
+            zq_bubble.className = 'zq_chat-bubble';
+            zq_bubble.textContent = zq_content;
+
+            zq_line.appendChild(zq_avatar);
+            zq_line.appendChild(zq_bubble);
+            zq_item.appendChild(zq_meta);
+            zq_item.appendChild(zq_line);
+        } else {
+            var zq_uLine = document.createElement('div');
+            zq_uLine.className = 'zq_chat-line zq_chat-line--user';
+            var zq_uBubble = document.createElement('div');
+            zq_uBubble.className = 'zq_chat-bubble';
+            zq_uBubble.textContent = zq_content;
+            zq_uLine.appendChild(zq_uBubble);
+            zq_item.appendChild(zq_uLine);
+        }
+
+        zq_log.appendChild(zq_item);
+        zq_scrollBottom();
+    }
+
+    // 拉取该会话的后端历史记录
+    function zq_loadHistory() {
+        fetch(ZQ_CHAT_API + '?zqSession=' + encodeURIComponent(zq_session), { headers: zq_headers() })
+            .then(function (zq_res) { return zq_res.json(); })
+            .then(function (zq_data) {
+                console.log('[zq_chat] 历史记录', zq_data);
+                if (zq_data.code !== 0 || !zq_data.data) return;
+                var zq_list = zq_data.data.zqList || [];
+                for (var zq_i = 0; zq_i < zq_list.length; zq_i++) {
+                    zq_addMessage(zq_list[zq_i].zqRole, zq_list[zq_i].zqContent, zq_list[zq_i].zqCreatedAt);
+                }
+                zq_scrollBottom();
+            })
+            .catch(function (zq_err) {
+                console.error('[zq_chat] 获取历史记录失败', zq_err);
+            });
+    }
+
+    // 发送消息：后端落库后返回用户消息与客服回复
+    function zq_send(zq_content) {
+        var zq_text = String(zq_content || '').trim();
+        if (!zq_text) return;
+        zq_input.value = '';
+
+        fetch(ZQ_CHAT_API, {
+            method: 'POST',
+            headers: zq_headers(),
+            body: JSON.stringify({ zqSession: zq_session, zqContent: zq_text })
+        })
+            .then(function (zq_res) { return zq_res.json(); })
+            .then(function (zq_data) {
+                console.log('[zq_chat] 发送结果', zq_data);
+                if (zq_data.code !== 0 || !zq_data.data) {
+                    console.error('[zq_chat] 发送失败：' + zq_data.msg);
+                    return;
+                }
+                zq_addMessage('user', zq_data.data.zqUserMessage.zqContent, zq_data.data.zqUserMessage.zqCreatedAt);
+                zq_addMessage('bot', zq_data.data.zqBotMessage.zqContent, zq_data.data.zqBotMessage.zqCreatedAt);
+            })
+            .catch(function (zq_err) {
+                console.error('[zq_chat] 发送失败', zq_err);
+            });
+    }
+
+    zq_form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        zq_send(zq_input.value);
+    });
+
+    // 常见问题、热门问题、快捷提问：点击直接发送
+    document.addEventListener('click', function (e) {
+        var zq_target = e.target.closest('[data-zq-chat-q]');
+        if (!zq_target) return;
+        zq_send(zq_target.getAttribute('data-zq-chat-q'));
+    });
+
+    zq_loadHistory();
+    zq_scrollBottom();
 })();

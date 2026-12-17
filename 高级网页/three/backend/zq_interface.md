@@ -197,3 +197,79 @@
 - 修改时间：2026-12-16
 
 - 启动方式：`cd backend && node server.js`（JWT 密钥取 `.env` 中 `JWT_SECRET`，缺省使用内置值）
+
+---
+
+## GET /api/chat/messages 获取客服会话历史
+
+- HTTP 方法：GET
+- 请求参数（Query）：
+  - `zqSession`：会话标识（游客必传，6-64 位字母数字下划线；登录用户可省略，后端按 `u{用户ID}` 归档）
+  - `limit`：可选，默认 50，最大 100
+  - Header：`Authorization: Bearer <token>`（可选，携带则读取该账号的会话）
+- 请求示例：`GET http://localhost:8504/api/chat/messages?zqSession=zq_demo_session`
+- 响应示例：
+
+``json
+{
+  "code": 0,
+  "msg": "获取成功",
+  "data": {
+    "zqSession": "zq_demo_session",
+    "zqList": [
+      { "zqId": 1, "zqUserId": null, "zqSession": "zq_demo_session", "zqRole": "user", "zqContent": "会员可以退款吗？", "zqCreatedAt": "2026-12-05T07:56:12.000Z" },
+      { "zqId": 2, "zqUserId": null, "zqSession": "zq_demo_session", "zqRole": "bot", "zqContent": "会员退款请在「我的-我的订单」中提交申请，7个工作日内原路退回……", "zqCreatedAt": "2026-12-05T07:56:16.000Z" }
+    ]
+  }
+}
+``
+
+- 修改时间：2026-12-17
+
+---
+
+## POST /api/chat/messages 发送客服消息（用户消息 + 机器人回复均入库）
+
+- HTTP 方法：POST
+- 请求参数（JSON）：
+  - `zqSession`：会话标识（登录用户可省略）
+  - `zqContent`：消息内容，1-500 字
+  - Header：`Authorization: Bearer <token>`（可选）
+- 请求示例：
+
+``json
+{ "zqSession": "zq_demo_session", "zqContent": "如何换绑手机号" }
+``
+
+- 响应示例：
+
+``json
+{
+  "code": 0,
+  "msg": "发送成功",
+  "data": {
+    "zqUserMessage": { "zqId": 9, "zqRole": "user", "zqContent": "如何换绑手机号", "zqCreatedAt": "2026-12-17T12:41:02.000Z" },
+    "zqBotMessage": { "zqId": 10, "zqRole": "bot", "zqContent": "换绑手机号：进入「我的-设置-账号与安全-手机号」，验证原手机号后即可绑定新号码……", "zqCreatedAt": "2026-12-17T12:41:02.000Z" }
+  }
+}
+``
+
+- 失败示例：`{ "code": 1, "msg": "请输入咨询内容", "data": null }`
+- 说明：机器人回复按关键词命中退款、换绑手机号、账号禁言、昵称头像、个人信息导出等规则；未命中时引导用户点热门问题或转人工
+- 修改时间：2026-12-17
+
+---
+
+## GET /api/chat/messages 在线客服会话历史（托管于既有 8504 后端）
+
+- 说明：本接口由此前一直在 8504 运行的后端（D:\zhangqian\backend）提供，不再使用工作区 backend 进程
+- HTTP 方法：GET
+- 请求参数：`zqSession`（会话标识，登录用户为 u+用户ID，游客为浏览器会话标识）、`limit`（可选，默认 50）
+- 响应示例：`{ "code": 0, "msg": "获取成功", "data": { "zqSession": "zq_demo_session", "zqList": [{ "zqId": 1, "zqRole": "user", "zqContent": "会员可以退款吗？", "zqCreatedAt": "2026-12-05T07:56:12.000Z" }] } }`
+
+## POST /api/chat/messages 发送客服消息（用户与客服回复均落库）
+
+- 请求体：`{ "zqSession": "zq_demo_session", "zqContent": "如何换绑手机号" }`
+- 响应示例：`{ "code": 0, "msg": "发送成功", "data": { "zqUserMessage": {...}, "zqBotMessage": {...} } }`
+- 数据表：`zq_chat_message`（首次访问自动建表并写入 8 条演示对话）
+- 修改时间：2026-12-17

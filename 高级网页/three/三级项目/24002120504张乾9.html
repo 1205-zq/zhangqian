@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!--
+姓名：张乾  学号：24002120504
+时间：2026-12-17 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>作业帮大学版 - 在线客服</title>
+    <link rel="stylesheet" href="zq_app.css">
+</head>
+<body>
+<div class="zq_app zq_app--chat">
+    <!-- 顶部导航 -->
+    <header class="zq_chat-nav">
+        <a class="zq_chat-back" href="24002120504张乾5.html" aria-label="返回">
+            <span data-zq-icon="chevronR"></span>
+        </a>
+        <h1 class="zq_chat-title">在线客服</h1>
+    </header>
+
+    <!-- 消息区 -->
+    <div class="zq_chat-scroll" id="zq_chatScroll">
+        <div class="zq_chat-faq">
+            <p class="zq_chat-faq-title">常见问题</p>
+            <ul>
+                <li data-zq-chat-q="账号注册时间">账号注册时间</li>
+                <li data-zq-chat-q="个人信息导出">个人信息导出</li>
+                <li data-zq-chat-q="一个手机号最多绑定几个账号">一个手机号最多绑定几个账号</li>
+                <li data-zq-chat-q="如何换绑手机号">如何换绑手机号</li>
+                <li data-zq-chat-q="修改真实姓名">修改真实姓名</li>
+            </ul>
+        </div>
+
+        <div class="zq_chat-item">
+            <p class="zq_chat-meta">智能机器人 12-05 15:57:04</p>
+            <div class="zq_chat-line">
+                <span class="zq_chat-avatar" data-zq-icon="pandaBot" aria-hidden="true"></span>
+                <div class="zq_chat-bubble">您好，有问题可以随时召唤我哦~</div>
+            </div>
+            <p class="zq_chat-ai"><b>AI</b>此消息由AI生成。</p>
+        </div>
+
+        <p class="zq_chat-divider">以上是历史消息</p>
+
+        <p class="zq_chat-system">智能机器人 12:41:35 为您服务</p>
+
+        <div class="zq_chat-item">
+            <p class="zq_chat-meta">智能机器人 12:41:35</p>
+            <div class="zq_chat-line">
+                <span class="zq_chat-avatar" data-zq-icon="pandaBot" aria-hidden="true"></span>
+                <div class="zq_chat-bubble">您好，智能小帮24小时为您服务，请问有什么可以帮您？</div>
+            </div>
+        </div>
+
+        <div class="zq_chat-item">
+            <div class="zq_chat-line">
+                <span class="zq_chat-avatar" data-zq-icon="pandaBot" aria-hidden="true"></span>
+                <div class="zq_chat-bubble zq_chat-hot">
+                    <p class="zq_chat-hot-title">热门问题</p>
+                    <ul>
+                        <li data-zq-chat-q="账号注册时间">账号注册时间</li>
+                        <li data-zq-chat-q="个人信息导出">个人信息导出</li>
+                        <li data-zq-chat-q="一个手机号最多绑定几个账号">一个手机号最多绑定几个账号</li>
+                        <li data-zq-chat-q="如何换绑手机号">如何换绑手机号</li>
+                        <li data-zq-chat-q="修改真实姓名">修改真实姓名</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 后端返回的历史对话与实时对答 -->
+        <div id="zq_chatLog"></div>
+    </div>
+
+    <!-- 快捷提问 -->
+    <div class="zq_chat-quicks" id="zq_chatQuicks">
+        <button type="button" data-zq-chat-q="账号禁言">账号禁言</button>
+        <button type="button" data-zq-chat-q="个人信息导出">个人信息导出</button>
+        <button type="button" data-zq-chat-q="修改昵称">修改昵称</button>
+        <button type="button" data-zq-chat-q="修改头像">修改头像</button>
+    </div>
+
+    <!-- 输入栏 -->
+    <form class="zq_chat-inputbar" id="zq_chatForm">
+        <div class="zq_chat-field">
+            <input class="zq_chat-input" id="zq_chatInput" type="text" maxlength="200" placeholder="说点什么吧..." autocomplete="off">
+            <span class="zq_chat-emoji" data-zq-icon="smile" aria-hidden="true"></span>
+        </div>
+        <button class="zq_chat-plus" type="submit" aria-label="发送">+</button>
+    </form>
+</div>
+<script src="zq_app.js"></script>
+</body>
+</html>
